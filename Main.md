@@ -117,6 +117,7 @@ Show 20 images of validation set (below is the top 5 images)
 
 <br>
 create model and optimizer
+
 ~~~
 [0] Test Loss : 1.8260, Accuracy : 16.6667%
 [1] Test Loss : 1.8347, Accuracy : 17.5000%
@@ -156,6 +157,7 @@ Show 20 images of validation set (below is the top 5 images)
 
 <br>
 Create model and optimizer
+
 ~~~
 [0] Test Loss : 1.8008, Accuracy : 18.0000%
 [1] Test Loss : 1.7781, Accuracy : 20.5000%
@@ -177,6 +179,7 @@ Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='adam', ra
 Number of Training set images:  5400
 Number of Validation set images:  600
 Load Dataloader...
+~~~
 
 <br>
 
