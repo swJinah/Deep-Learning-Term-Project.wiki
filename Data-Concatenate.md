@@ -1,3 +1,5 @@
+* todatasplit.py : The input, which is divided into train and valid, is then combined into a new input so that user can split train and valid desired rate later.
+
 ~~~
 import os
 import shutil
