@@ -89,6 +89,7 @@ create model and optimizer
 <br>
 
 Finish Train
+
 Best Validation Loss: 1.8006554222106934
 
 ~~~
@@ -98,9 +99,11 @@ Number of Validation set images:  600
 Load Dataloader...
 ~~~
 
+<br>
+
 ---
 
-<br><br>
+<br>
 Show 20 images of training set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122533969-0e934300-d05d-11eb-8528-58dcd18aeec5.png)
@@ -118,4 +121,61 @@ create model and optimizer
 [2] Test Loss : 1.8433, Accuracy : 18.6667%
 [3] Test Loss : 1.8251, Accuracy : 16.6667%
 [4] Test Loss : 1.8054, Accuracy : 16.8333%
+~~~
+
+![image](https://user-images.githubusercontent.com/57606561/122534338-629e2780-d05d-11eb-9c7e-cc0de5e22837.png)
+
+![image](https://user-images.githubusercontent.com/57606561/122534353-65991800-d05d-11eb-838d-030fa88839dc.png)
+
+<br>
+
+Finish Train
+
+Best Validation Loss: 1.805384464263916
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='multistep', optim='adam', rate=0.1)
+Number of Training set images:  5400
+Number of Validation set images:  600
+Load Dataloader...
+~~~
+
+<br><br>
+
+Show 20 images of training set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122534673-b90b6600-d05d-11eb-8963-913e2686e2e8.png)
+
+<br>
+
+Show 20 images of validation set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122534683-bc065680-d05d-11eb-903c-076ff332cd33.png)
+
+<br>
+
+Create model and optimizer
+~~~
+[0] Test Loss : 1.8008, Accuracy : 18.0000%
+[1] Test Loss : 1.7781, Accuracy : 20.5000%
+[2] Test Loss : 1.7814, Accuracy : 18.6667%
+[3] Test Loss : 6.2640, Accuracy : 21.6667%
+[4] Test Loss : 1.7945, Accuracy : 22.5000%
+~~~
+
+![image](https://user-images.githubusercontent.com/57606561/122534756-cde7f980-d05d-11eb-846c-db328a0fb627.png)
+
+![image](https://user-images.githubusercontent.com/57606561/122534772-d0e2ea00-d05d-11eb-9299-d38eeb4cc9df.png)
+
+<br>
+
+Finish Train
+
+Best Validation Loss: 1.7780552037556967
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='adam', rate=0.1)
+Number of Training set images:  5400
+Number of Validation set images:  600
+Load Dataloader...
 ~~~
