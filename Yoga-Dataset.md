@@ -1,3 +1,5 @@
+* Yoga Dataset consists of 6 categories: balancing, inverted, reclining, sitting, standing and wheel.
+
 ~~~
 # import modules
 import torch
