@@ -75,6 +75,7 @@ Show 20 images of validation set (below is the top 5 images)
 
 <br>
 create model and optimizer
+
 ~~~
 [0] Test Loss : 1.8212, Accuracy : 16.6667%
 [1] Test Loss : 1.8115, Accuracy : 16.1667%
