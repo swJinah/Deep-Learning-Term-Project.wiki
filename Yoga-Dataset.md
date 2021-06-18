@@ -18,7 +18,7 @@ print(device)
 # define yoga-6-classes
 classes = ['balancing', 'inverted', 'reclining', 'sitting', 'standing', 'wheel']
 ~~~
-<br>
+<br><br>
 * For numerical computation acceleration over GPUs, datasets are used in Tensor within deep learning models.
 
 * However, this is a data type that user and other applications cannot handle, so it defines a function that convert Tensor to Image type.
@@ -32,7 +32,7 @@ def im_convert(tensor):
     normImg = normImg.clip(0, 1)
     return normImg
 ~~~
-
+<br><br>
 * Print(Show) images and labels so that user can see datasets.
 
 ~~~
@@ -58,5 +58,5 @@ def show2(loader):
         ax.set_title(classes[labels[i].item()])
     plt.show()
 ~~~
-
+<br><br>
 Out: show1 / show2 function
