@@ -235,3 +235,30 @@ Load Dataloader...
 ---
 
 <br>
+Show 20 images of training set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122536399-721e7000-d05f-11eb-9c37-ef89fc71c984.png)
+
+<br>
+Show 20 images of validation set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122536448-7e0a3200-d05f-11eb-8ff7-1250f3d6e03f.png)
+
+<br>
+Create model and optimizer
+
+~~~
+[0] Test Loss : 1.3967, Accuracy : 42.7500%
+[1] Test Loss : 1.4007, Accuracy : 42.8333%
+[2] Test Loss : 1.3909, Accuracy : 41.9167%
+[3] Test Loss : 1.3942, Accuracy : 43.0833%
+[4] Test Loss : 1.3972, Accuracy : 43.1667%
+~~~
+
+![image](https://user-images.githubusercontent.com/57606561/122536495-8b272100-d05f-11eb-8750-0e8a27098ecb.png)
+![image](https://user-images.githubusercontent.com/57606561/122536510-8febd500-d05f-11eb-9fff-a3e7c0dcfdd9.png)
+
+<br>
+Finish Train
+
+Best Validation Loss: 1.3908581113815308
