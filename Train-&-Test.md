@@ -23,6 +23,7 @@ def train(model, train_loader, optimizer, epoch):
     train_total_acc = 100 * train_acc.float() / total
 ​
     return train_total_loss, train_total_acc
+
 ​~~~
 
 ~~~
