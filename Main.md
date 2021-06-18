@@ -25,7 +25,9 @@ model = model.to(device)
 
 * Set Hyperparameter lists. Users can tune into different combinations within the range provided by the tuner.
 
- user can input like below
+<br>
+--- 
+user can input like below
 
 ~~~
 
@@ -38,6 +40,8 @@ model = model.to(device)
  test_ratio = [0.1, 0.2]
 
 ~~~
+
+---
 
 <br>
 The above list is example that user can choose.
