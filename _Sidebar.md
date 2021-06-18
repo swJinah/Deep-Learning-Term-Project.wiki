@@ -19,7 +19,9 @@
 
  [Main](Main)
 
- [Result](Result)		
+ [Result](Result)
+
+ [Get Image Label](Get-Image-Label)		
 
 # Info
  [Member Information](Member-Information)	
