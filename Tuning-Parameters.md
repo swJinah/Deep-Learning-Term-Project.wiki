@@ -155,7 +155,7 @@ lr_list=[0.1], optim_list=['sgd'], scheduler_list=['multistep'], test_ratio_list
         print(model_pth)
 ~~~
 
+Out: The best_model[i].pth file is generated as number of combinations.
+
 ![image](https://user-images.githubusercontent.com/57606561/122533378-76955980-d05c-11eb-82c5-1016557983b9.png)
 ![image](https://user-images.githubusercontent.com/57606561/122533382-78f7b380-d05c-11eb-9ebd-320ad977d3ff.png)
-
-Out: The best_model[i].pth file is generated as number of combinations.
