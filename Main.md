@@ -73,7 +73,7 @@ Show 20 images of validation set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122533585-b52b1400-d05c-11eb-8dd8-fded2cc65df8.png)
 
-<br><br>
+<br>
 create model and optimizer
 ~~~
 [0] Test Loss : 1.8212, Accuracy : 16.6667%
@@ -98,7 +98,9 @@ Number of Validation set images:  600
 Load Dataloader...
 ~~~
 
-<br>
+---
+
+<br><br>
 Show 20 images of training set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122533969-0e934300-d05d-11eb-8528-58dcd18aeec5.png)
