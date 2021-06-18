@@ -63,7 +63,9 @@ Number of Validation set images:  600
 Load Dataloader...
 ~~~
 
-<br>
+---
+
+<br><br>
 Show 20 images of training set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122533574-b0fef680-d05c-11eb-81d4-45c037ce6566.png)
@@ -88,7 +90,6 @@ create model and optimizer
 ![image](https://user-images.githubusercontent.com/57606561/122533841-edcaed80-d05c-11eb-9c32-ae430b3f957e.png)
 
 <br>
-
 Finish Train
 
 Best Validation Loss: 1.8006554222106934
@@ -114,7 +115,7 @@ Show 20 images of validation set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122534070-24a10380-d05d-11eb-8474-8bfa974a813d.png)
 
-<br><br>
+<br>
 create model and optimizer
 ~~~
 [0] Test Loss : 1.8260, Accuracy : 16.6667%
@@ -125,11 +126,9 @@ create model and optimizer
 ~~~
 
 ![image](https://user-images.githubusercontent.com/57606561/122534338-629e2780-d05d-11eb-9c7e-cc0de5e22837.png)
-
 ![image](https://user-images.githubusercontent.com/57606561/122534353-65991800-d05d-11eb-838d-030fa88839dc.png)
 
 <br>
-
 Finish Train
 
 Best Validation Loss: 1.805384464263916
@@ -141,20 +140,21 @@ Number of Validation set images:  600
 Load Dataloader...
 ~~~
 
-<br><br>
+<br>
 
+---
+
+<br>
 Show 20 images of training set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122534673-b90b6600-d05d-11eb-8963-913e2686e2e8.png)
 
 <br>
-
 Show 20 images of validation set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122534683-bc065680-d05d-11eb-903c-076ff332cd33.png)
 
 <br>
-
 Create model and optimizer
 ~~~
 [0] Test Loss : 1.8008, Accuracy : 18.0000%
@@ -165,11 +165,9 @@ Create model and optimizer
 ~~~
 
 ![image](https://user-images.githubusercontent.com/57606561/122534756-cde7f980-d05d-11eb-846c-db328a0fb627.png)
-
 ![image](https://user-images.githubusercontent.com/57606561/122534772-d0e2ea00-d05d-11eb-9299-d38eeb4cc9df.png)
 
 <br>
-
 Finish Train
 
 Best Validation Loss: 1.7780552037556967
@@ -179,4 +177,58 @@ Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='adam', ra
 Number of Training set images:  5400
 Number of Validation set images:  600
 Load Dataloader...
+
+<br>
+
+---
+
+<br>
+Show 20 images of training set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122535583-aa717e80-d05e-11eb-858b-d0bd2ab6cece.png)
+
+<br>
+Show 20 images of validation set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122535595-ad6c6f00-d05e-11eb-9193-19ecd631f5cd.png)
+
+<br>
+Create model and optimizer
+
 ~~~
+[0] Test Loss : 1.7181, Accuracy : 27.6667%
+[1] Test Loss : 1.8476, Accuracy : 19.1667%
+[2] Test Loss : 1.8034, Accuracy : 25.0000%
+[3] Test Loss : 2.1249, Accuracy : 24.6667%
+[4] Test Loss : 1.7223, Accuracy : 30.6667%
+~~~
+
+![image](https://user-images.githubusercontent.com/57606561/122535695-c37a2f80-d05e-11eb-890a-e6bd8806f2b5.png)
+![image](https://user-images.githubusercontent.com/57606561/122535709-c5dc8980-d05e-11eb-824d-4116b8b73e45.png)
+
+<br>
+Finish Train
+
+Best Validation Loss: 1.7180696233113606
+
+And next, user can get another result like below.
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.01, lr_scheduler='multistep', optim='sgd', rate=0.1
+Namespace(batch_size=32, epochs=5, lr=0.01, lr_scheduler='none', optim='sgd', rate=0.1
+Namespace(batch_size=32, epochs=5, lr=0.01, lr_scheduler='multistep', optim='sgd', rate=0.2
+Namespace(batch_size=32, epochs=5, lr=0.01, lr_scheduler='none', optim='adam', rate=0.2
+~~~
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='multistep', optim='sgd', rate=0.2)
+Number of Training set images:  4800
+Number of Validation set images:  1200
+Load Dataloader...
+~~~
+
+<br>
+
+---
+
+<br>
