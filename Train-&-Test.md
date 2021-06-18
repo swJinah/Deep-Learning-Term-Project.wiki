@@ -10,6 +10,7 @@
 
 
 ~~~
+
 def train(model, train_loader, optimizer, epoch):
     model.train()
     train_loss, train_acc = 0, 0
@@ -34,6 +35,7 @@ def train(model, train_loader, optimizer, epoch):
     train_total_acc = 100 * train_acc.float() / total
 ​
     return train_total_loss, train_total_acc
+
 ​~~~
 
 <br><br>
@@ -46,7 +48,8 @@ def train(model, train_loader, optimizer, epoch):
 
     • Set the model based on the hyperparameter value specified by Tuner.
 
-```
+~~~
+
     train_loader = DataLoader(train_set, batch_size=config.args.batch_size, shuffle=True)
     val_loader = DataLoader(val_set, batch_size=config.args.batch_size, shuffle=False)
     print("Load Dataloader...")
@@ -60,7 +63,8 @@ def train(model, train_loader, optimizer, epoch):
     scheduler = config.create_scheduler(optimizer)
 
     print("Create model and optimizer")
-```
+
+~~~
 
 <br><br>
 
@@ -75,6 +79,7 @@ def train(model, train_loader, optimizer, epoch):
 * User can get initial settings(ex. batch size, epoch, learning rate etc...) from logs.
 
 ~~~
+
     best = 100
 
     train_loss_list = []
@@ -127,4 +132,5 @@ def train(model, train_loader, optimizer, epoch):
     print("Best Validation Loss:", best)
     
     return best
+
 ~~~
