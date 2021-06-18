@@ -1,1 +1,52 @@
-.
+~~~
+# import modules
+import torch
+import os
+import cv2
+import matplotlib.pyplot as plt
+from torch.utils.data import Dataset, DataLoader, ConcatDataset
+from PIL import Image as Img
+import numpy as np
+import torch.nn.functional as F
+
+use_cuda = torch.cuda.is_available()
+device = torch.device("cuda" if use_cuda else "cpu")
+print(device)
+
+# define yoga-6-classes
+classes = ['balancing', 'inverted', 'reclining', 'sitting', 'standing', 'wheel']
+~~~
+
+~~~
+# convert tensor to image
+def im_convert(tensor):
+    image = tensor.clone().detach().numpy()
+    npImg = image.transpose(1, 2, 0)
+    normImg = npImg * np.array([0.229, 0.224, 0.225] + np.array([0.485, 0.456, 0.406]))
+    normImg = normImg.clip(0, 1)
+    return normImg
+~~~
+
+~~~
+# show 1 image
+def show(tensorImg, target):
+    npImg = tensorImg.clone().detach().numpy()
+    npImg = npImg.transpose(1, 2, 0)
+    normImg = npImg * np.array([0.229, 0.224, 0.225] + np.array([0.485, 0.456, 0.406]))
+    normImg = normImg.clip(0, 1)
+    plt.imshow(normImg)
+    plt.title('label :' + classes[target])
+    plt.show()
+
+# show 20 image per batch_size
+def show2(loader):
+    dataiter = iter(loader)
+    images, labels = dataiter.next()
+    fig = plt.figure(figsize=(10, 10))
+
+    for i in np.arange(20):
+        ax = fig.add_subplot(4, 5, i + 1, xticks=[], yticks=[])
+        plt.imshow(im_convert(images[i]))
+        ax.set_title(classes[labels[i].item()])
+    plt.show()
+~~~
