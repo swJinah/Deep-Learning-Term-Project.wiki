@@ -16,6 +16,6 @@
 # Other Info
  [Member Information](Member-Information)	
 
- [PPT & YOUTUBE](PPT & YOUTUBE)
+ [PPT & YOUTUBE](PPT-&-YOUTUBE)
 
  [Video](Video)
