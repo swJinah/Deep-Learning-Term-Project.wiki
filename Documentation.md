@@ -32,10 +32,13 @@ def __init__(self):
                                  choices=['multistep', 'stepLR', 'LambdaLR', 'none'])
         self.args = self.parser.parse_args(args=[])
 ~~~
+
 <br>
+
 Create an ArgumentParser object to specify hyperparameters. Each hyperparameter is added as an argument for the parser. Optimizer and scheduler require a separate object creation process, limiting the type of support.
 
 <br>
+
 The following types of hyperparameters are as follows.
 
     • Batch size - batch_size, default = 32
@@ -53,6 +56,7 @@ The following types of hyperparameters are as follows.
 These arguments can be accessed and modified with self.args.argument_name.
 
 <br>
+
 Default Choice:
 
     Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='sgd', rate=0.1)
