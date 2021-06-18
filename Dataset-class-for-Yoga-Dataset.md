@@ -1,3 +1,23 @@
+
+* torch.utils.data.Dataset is an abstract class for representing a dataset.
+
+* The class contains information such as directories, labels and so on of the data.
+
+* In addition, the class contains the following methods:
+
+     • len : Returns the size of the dataset.
+
+     • getitem : For using the ith sample of dataset. user can access datasets through index such as dataset[i] by receiving index as a parameter.
+<br><br>
+
+## Transform
+* numpy data types are not suitable for deep learning learning because numerical computation acceleration via GPUs is not possible. Thus change numpy's data type to Tensor through 'transforms.ToTensor'.
+
+* For images, one pixel value has a value of 0 to 255. However, if you change the data type to Tensor, it changes to a value between 0 and 1. Thus normalize the data through 'transforms.Normalize'.
+
+* Check self.transform and if train, proceed with the transform including augmentation. If it is a test, we proceed with the transformation without any additional augmentation process.
+
+
 ~~~
 import torch
 import os
@@ -37,6 +57,20 @@ class YogaDataset(Dataset):
             return (image, self.label)
 ~~~
 
+<br><br>
+## Data Augmentation
+* A technique used to increase the amount of data by adding slightly modified copies of existing data or newly generated synthetic data.
+
+* It acts as normalization and helps prevent overfitting.
+
+* This is done in the process of transforming the train_set.
+
+    • RandomHorizontalFlip(size) : Horizontally flip the given image randomly with a given probability.
+
+    • RandomCrop(size) : Crop sample data randomly and returns them in specified size.
+
+    • RandomRotation(size) : Rotate the image by angle.
+
 ~~~
 # train data augmentation
 transform_train = transforms.Compose(
@@ -54,3 +88,6 @@ transform_test = transforms.Compose(
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])])
 ~~~
+
+<br><br>
+※ transform_test label has ‘balancing’ only because of shuffle ‘false’.
