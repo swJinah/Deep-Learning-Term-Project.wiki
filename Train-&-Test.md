@@ -9,7 +9,6 @@
 * After the learning each epoch, output the train loss and train accuracy.
 
 
-~~~
 
 def train(model, train_loader, optimizer, epoch):
     model.train()
@@ -36,10 +35,9 @@ def train(model, train_loader, optimizer, epoch):
 ​
     return train_total_loss, train_total_acc
 
-​~~~
+​
 
 <br><br>
-
 ## Test
 
 * Data Loader & Set Hyperparameter
@@ -48,23 +46,22 @@ def train(model, train_loader, optimizer, epoch):
 
     • Set the model based on the hyperparameter value specified by Tuner.
 
-~~~
 
-    train_loader = DataLoader(train_set, batch_size=config.args.batch_size, shuffle=True)
-    val_loader = DataLoader(val_set, batch_size=config.args.batch_size, shuffle=False)
-    print("Load Dataloader...")
 
-    show2(train_loader)
-    print('======================================')
-    show2(val_loader)
+train_loader = DataLoader(train_set, batch_size=config.args.batch_size, shuffle=True)
+val_loader = DataLoader(val_set, batch_size=config.args.batch_size, shuffle=False)
+print("Load Dataloader...")
 
-    epoch = config.args.epochs
-    optimizer = config.create_optim(model.parameters())
-    scheduler = config.create_scheduler(optimizer)
+show2(train_loader)
+print('======================================')
+show2(val_loader)
 
-    print("Create model and optimizer")
+epoch = config.args.epochs
+optimizer = config.create_optim(model.parameters())
+scheduler = config.create_scheduler(optimizer)
+print("Create model and optimizer")
 
-~~~
+
 
 <br><br>
 
@@ -78,59 +75,58 @@ def train(model, train_loader, optimizer, epoch):
 
 * User can get initial settings(ex. batch size, epoch, learning rate etc...) from logs.
 
-~~~
 
-    best = 100
 
-    train_loss_list = []
-    train_acc_list = []
+best = 100
 
-    test_loss_list = []
-    test_acc_list = []
-    logger.info(transform_train)
+train_loss_list = []
+train_acc_list = []
 
-    for e in range(epoch):
-        train_loss, train_accuracy = train(model, train_loader, optimizer, e)
-        test_loss, test_accuracy = evaluate(model, val_loader)
-        if scheduler != None:
-            scheduler.step()
-        if test_loss < best: # store lowest loss
-            best = test_loss
-            torch.save(model.state_dict(), "./best_model_[" + str(i) + "].pth")
-        print('[{}] Test Loss : {:.4f}, Accuracy : {:.4f}%'.format(e, test_loss, test_accuracy))
-        logger.debug("epoch: {:}".format(e + 1))
-        logger.debug("training loss: {:.5f}, acc: {:5f} %".format(train_loss, train_accuracy))
-        logger.debug("validation loss: {:.5f}, acc: {:5f} %".format(test_loss, test_accuracy))
-        logger.debug("lr: {:.6f}".format(config.args.lr))
+test_loss_list = []
+test_acc_list = []
+logger.info(transform_train)
 
-        train_loss_list.append(train_loss)
-        train_acc_list.append(train_accuracy)
-        test_loss_list.append(test_loss)
-        test_acc_list.append(test_accuracy)
+for e in range(epoch):
+    train_loss, train_accuracy = train(model, train_loader, optimizer, e)
+    test_loss, test_accuracy = evaluate(model, val_loader)
+    if scheduler != None:
+        scheduler.step()
+    if test_loss < best: # store lowest loss
+        best = test_loss
+        torch.save(model.state_dict(), "./best_model_[" + str(i) + "].pth")
+    print('[{}] Test Loss : {:.4f}, Accuracy : {:.4f}%'.format(e, test_loss, test_accuracy))
+    logger.debug("epoch: {:}".format(e + 1))
+    logger.debug("training loss: {:.5f}, acc: {:5f} %".format(train_loss, train_accuracy))
+    logger.debug("validation loss: {:.5f}, acc: {:5f} %".format(test_loss, test_accuracy))
+    logger.debug("lr: {:.6f}".format(config.args.lr))
 
-    fig1 = plt.figure()
-    plt.plot(train_loss_list, label='train_loss')
-    plt.plot(test_loss_list, label='test_loss')
-    plt.title('loss', fontsize=25)
-    plt.xlabel('epoch', fontsize=15)
-    plt.ylabel('loss', fontsize=15)
-    plt.legend(loc='upper left')
-    plt.show()
-    fig1.savefig('save_fig_train_loss.png')
+    train_loss_list.append(train_loss)
+    train_acc_list.append(train_accuracy)
+    test_loss_list.append(test_loss)
+    test_acc_list.append(test_accuracy)
 
-    fig2 = plt.figure()
-    plt.plot(train_acc_list, label='train_acc')
-    plt.plot(train_loss_list, label='test_acc')
-    plt.title('accuracy', fontsize=25)
-    plt.xlabel('epoch', fontsize=15)
-    plt.ylabel('acc', fontsize=15)
-    plt.legend(loc='upper left')
-    plt.show()
-    fig2.savefig('save_fig_train_acc.png')
+fig1 = plt.figure()
+plt.plot(train_loss_list, label='train_loss')
+plt.plot(test_loss_list, label='test_loss')
+plt.title('loss', fontsize=25)
+plt.xlabel('epoch', fontsize=15)
+plt.ylabel('loss', fontsize=15)
+plt.legend(loc='upper left')
+plt.show()
+fig1.savefig('save_fig_train_loss.png')
 
-    print("Finish Train")
-    print("Best Validation Loss:", best)
+fig2 = plt.figure()
+plt.plot(train_acc_list, label='train_acc')
+plt.plot(train_loss_list, label='test_acc')
+plt.title('accuracy', fontsize=25)
+plt.xlabel('epoch', fontsize=15)
+plt.ylabel('acc', fontsize=15)
+plt.legend(loc='upper left')
+plt.show()
+fig2.savefig('save_fig_train_acc.png')
+
+print("Finish Train")
+print("Best Validation Loss:", best)
     
-    return best
+return best
 
-~~~
