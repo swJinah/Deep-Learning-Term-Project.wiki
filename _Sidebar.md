@@ -1,21 +1,27 @@
 # Project Introduction
- [To Access](To-Access)	
+ [Home](Home)	
 
- [Function Introduction](Function-Introduction)	
-
- [Key Features](Key-Features)
+ [Library](Library)	
 
 # Project Description
 
- [Kakaotalk Openbuilder](Kakaotalk-Openbuilder)
+ [Data Concatenate](Data-Concatenate)
 
- [Database](Database)
+ [Yoga Dataset](Yoga-Dataset)
 
- [Methods](Methods)		
+ [Dataset Class](Dataset-class-for-Yoga-Dataset)
 
-# Other Info
+ [Tuner](Tuning-Parameters)
+
+ [Test Performance](Test-Performance)
+
+ [Train & Test](Train-&-Test)
+
+ [Main](Main)
+
+ [Result](Result)		
+
+# Info
  [Member Information](Member-Information)	
 
- [PPT & YOUTUBE](PPT-&-YOUTUBE)
-
- [Video](Video)
+ [PPT & Youtube](PPT-&-Youtube)
