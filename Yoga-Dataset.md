@@ -60,3 +60,6 @@ def show2(loader):
 ~~~
 <br><br>
 Out: show1 / show2 function
+
+![image](https://user-images.githubusercontent.com/57606561/122533141-2f0ecd80-d05c-11eb-85a1-3b3d6ec964b0.png)
+![image](https://user-images.githubusercontent.com/57606561/122533160-333aeb00-d05c-11eb-8c23-98bf093cc4eb.png)
