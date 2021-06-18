@@ -63,9 +63,11 @@ Number of Validation set images:  600
 Load Dataloader...
 ~~~
 
+<br>
+
 ---
 
-<br><br>
+<br>
 Show 20 images of training set (below is the top 5 images)
 
 ![image](https://user-images.githubusercontent.com/57606561/122533574-b0fef680-d05c-11eb-81d4-45c037ce6566.png)
