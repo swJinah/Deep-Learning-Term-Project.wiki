@@ -56,3 +56,33 @@ for filename in os.listdir(ori_image):
 
 print("create")
 ~~~
+
+Out: User can get new_input/yoga6class like below.
+~~~
+../new_input/yoga6class/balancing
+inverted_valid
+valid
+sitting_valid
+valid
+sitting_train
+train
+standing_train
+train
+reclining_train
+train
+balancing_valid
+valid
+wheel_valid
+valid
+inverted_train
+train
+balancing_train
+train
+reclining_valid
+valid
+wheel_train
+train
+standing_valid
+valid
+create
+~~~
