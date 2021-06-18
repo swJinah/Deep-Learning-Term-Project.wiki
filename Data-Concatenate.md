@@ -56,7 +56,7 @@ for filename in os.listdir(ori_image):
 
 print("create")
 ~~~
-
+<br><br>
 Out: User can get new_input/yoga6class like below.
 ~~~
 ../new_input/yoga6class/balancing
