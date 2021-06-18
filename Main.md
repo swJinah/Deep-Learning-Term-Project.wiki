@@ -53,3 +53,32 @@ test_ratio_list = [0.1, 0.2]
 tuning = TuneParams()
 tuning.custom_input(lr_list, optim_list, scheduler_list, test_ratio_list)
 ~~~
+
+Out:
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='multistep', optim='sgd', rate=0.1)
+Number of Training set images:  5400
+Number of Validation set images:  600
+Load Dataloader...
+~~~
+
+<br>
+Show 20 images of training set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122533574-b0fef680-d05c-11eb-81d4-45c037ce6566.png)
+
+<br>
+Show 20 images of validation set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122533585-b52b1400-d05c-11eb-8dd8-fded2cc65df8.png)
+
+<br><br>
+create model and optimizer
+~~~
+[0] Test Loss : 1.8212, Accuracy : 16.6667%
+[1] Test Loss : 1.8115, Accuracy : 16.1667%
+[2] Test Loss : 1.8105, Accuracy : 17.3333%
+[3] Test Loss : 1.8007, Accuracy : 16.5000%
+[4] Test Loss : 1.8153, Accuracy : 16.6667%
+~~~
