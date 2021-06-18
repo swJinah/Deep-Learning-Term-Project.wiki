@@ -95,4 +95,5 @@ transform_test = transforms.Compose(
 
 ![image](https://user-images.githubusercontent.com/57606561/122533293-5796c780-d05c-11eb-8f35-9ae703f86c3d.png)
 ![image](https://user-images.githubusercontent.com/57606561/122533302-59f92180-d05c-11eb-8839-30c717940cd7.png)
+
 ※ transform_test label has ‘balancing’ only because of shuffle ‘false’.
