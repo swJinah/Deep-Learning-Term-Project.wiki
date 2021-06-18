@@ -18,7 +18,7 @@ print(device)
 # define yoga-6-classes
 classes = ['balancing', 'inverted', 'reclining', 'sitting', 'standing', 'wheel']
 ~~~
-
+<br>
 * For numerical computation acceleration over GPUs, datasets are used in Tensor within deep learning models.
 
 * However, this is a data type that user and other applications cannot handle, so it defines a function that convert Tensor to Image type.
