@@ -1,3 +1,14 @@
+## Train
+
+* Load image and target(label) information of train dataset with train_loader.
+
+* After setting zero_grad, image converts to hypothesis via model and sets target data to ground truth to calculate loss through loss function.
+
+* Based on the calculated loss value, proceed with backward and optimize to proceed with model learning.
+
+* After the learning each epoch, output the train loss and train accuracy.
+
+
 ~~~
 def train(model, train_loader, optimizer, epoch):
     model.train()
@@ -25,6 +36,15 @@ def train(model, train_loader, optimizer, epoch):
     return train_total_loss, train_total_acc
 
 ​~~~
+<br><br>
+
+## Test
+
+* Data Loader & Set Hyperparameter
+
+    • Create Data Loaders to load train_set and validation_set.
+
+    • Set the model based on the hyperparameter value specified by Tuner.
 
 ~~~
     train_loader = DataLoader(train_set, batch_size=config.args.batch_size, shuffle=True)
@@ -41,6 +61,18 @@ def train(model, train_loader, optimizer, epoch):
 
     print("Create model and optimizer")
 ~~~
+
+<br><br>
+
+## Train & Validation
+
+    • Run Train and Validation for each epoch to measure loss and accuracy.
+
+    • Save the state as best_model when you have the lowest loss.
+
+    • When all steps are finished, output loss and accuracy to the graph and check the lowest loss.
+
+* User can get initial settings(ex. batch size, epoch, learning rate etc...) from logs.
 
 ~~~
     best = 100
