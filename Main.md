@@ -82,3 +82,38 @@ create model and optimizer
 [3] Test Loss : 1.8007, Accuracy : 16.5000%
 [4] Test Loss : 1.8153, Accuracy : 16.6667%
 ~~~
+
+![image](https://user-images.githubusercontent.com/57606561/122533819-eacffd00-d05c-11eb-85b0-d16c98a848aa.png)
+![image](https://user-images.githubusercontent.com/57606561/122533841-edcaed80-d05c-11eb-9c32-ae430b3f957e.png)
+
+<br>
+
+Finish Train
+Best Validation Loss: 1.8006554222106934
+
+~~~
+Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='sgd', rate=0.1)
+Number of Training set images:  5400
+Number of Validation set images:  600
+Load Dataloader...
+~~~
+
+<br>
+Show 20 images of training set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122533969-0e934300-d05d-11eb-8528-58dcd18aeec5.png)
+
+<br>
+Show 20 images of validation set (below is the top 5 images)
+
+![image](https://user-images.githubusercontent.com/57606561/122534070-24a10380-d05d-11eb-8474-8bfa974a813d.png)
+
+<br><br>
+create model and optimizer
+~~~
+[0] Test Loss : 1.8260, Accuracy : 16.6667%
+[1] Test Loss : 1.8347, Accuracy : 17.5000%
+[2] Test Loss : 1.8433, Accuracy : 18.6667%
+[3] Test Loss : 1.8251, Accuracy : 16.6667%
+[4] Test Loss : 1.8054, Accuracy : 16.8333%
+~~~
