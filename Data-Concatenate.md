@@ -1,4 +1,4 @@
-```
+~~~
 // todatasplit.py 
 
 import os 
@@ -57,4 +57,4 @@ shutil.copyfile(os.path.join(ori_image, filename + '/{0:04d}.jpg'.format(i)), os
 
 print("create")
 
-```
+~~~
