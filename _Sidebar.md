@@ -1,7 +1,7 @@
 # Project Introduction
  [Home](Home)	
 
- [Library](Library)	
+ [Documentation](Documentation)	
 
 # Project Description
 
