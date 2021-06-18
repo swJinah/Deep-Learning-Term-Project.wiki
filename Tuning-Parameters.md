@@ -1,3 +1,22 @@
+* We consider various options so that user can proceed with optimal deep learning.
+
+* This section returns the best performance combination by checking and comparing the performance of your specified hyperparameters.
+<br><br>
+
+
+## 1.  Argparse Module
+
+* The argparse module makes it easy to create a user-friendly interface.
+    
+* When user define the factors that required by the program, argparse defines how to parse sys.argv.
+    
+* The argparse module also automatically generates help and usage messages, and causes errors when user passes the wrong factor to the program.
+    
+* Define and Modify the hyperparameter using the corresponding argparse module.
+    
+* The specified hyperparameter is batch size, epoch, learning rate, test rate, scheduler, optimizer.
+
+
 ~~~
 import argparse
 
@@ -25,6 +44,15 @@ class TuneParams():
 
         self.args = self.parser.parse_args(args=[])
 ~~~
+<br><br>
+## 2.  Create Optimizer and Scheduler
+* Creates a user-specified optimizer and scheduler.
+
+* optimizer and scheduler are specified in TuneParams().
+
+* The optimizer that support is the Stochastic Gradient Descent(SGD) and Adam. 
+
+* The scheduler that support is MultistepLR, StepLR, LambdaLR or None. 
 
 ~~~
     def create_optim(self, params):
@@ -53,6 +81,25 @@ class TuneParams():
 
         return scheduler
 ~~~
+<br><br>
+## 3.  Tuner
+* Tuner considers all combinations and offers the best performance.
+
+* The options that currently support are as follows.
+
+    • learning rate, optimizer, scheduler, test rate
+    
+* Tuner receives lists of hyperparameters from the user to calculate the performance of all combinations.
+
+* When user does not input any params, default is like below.
+lr_list=[0.1], optim_list=['sgd'], scheduler_list=['multistep'], test_ratio_list=[0.1]
+
+* Each model's hyperparameter, accuracy and index information are saved to the result.
+
+* Rearrange the result list by accuracy to extract the state of the model with the lowest loss and save them as the best model.
+
+* logging.handlersis useful information about the training process and user warnings to the console.
+
 
 ~~~
     def custom_input(self,lr_list=[0.1],optim_list=['sgd'],scheduler_list=['multistep'],test_ratio_list=[0.1]):
@@ -107,3 +154,5 @@ class TuneParams():
         model_pth = "./best_model_[" + str(result[0][2]) + "].pth"  # ex) best_model_[8].pth
         print(model_pth)
 ~~~
+
+Out: The best_model[i].pth file is generated as number of combinations.
