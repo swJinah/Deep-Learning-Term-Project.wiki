@@ -82,4 +82,133 @@ It is a method that takes the model parameters as input and returns the optimize
 
 Example: 
 
+~~~
     optimizer = config.create_optim(model.parameters())
+~~~
+
+---
+
+## def create_scheduler(self, optimizer)
+
+~~~
+def create_scheduler(self, optimizer):
+        if self.args.lr_scheduler == 'multistep':
+            scheduler = optim.lr_scheduler.MultiStepLR(optimizer, milestones=milestones = [20, 35, 45], gamma = 0.1)
+            elif self.args.lr_scheduler == 'stepLR':
+            scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.5)
+        elif self.args.lr_scheduler == 'LambdaLR':
+            scheduler = optim.lr_scheduler.LambdaLR(optimizer=optimizer,
+                                                    lr_lambda=lambda epoch: 0.95 ** epoch,
+                                                    last_epoch=-1,
+                                                    verbose=False)
+        elif self.args.lr_scheduler == 'none':
+            scheduler = None
+        else:
+            raise ValueError("No Scheduler\n")
+        return scheduler
+~~~
+
+<br>
+
+It is a method that takes an optimizer as input and returns the scheduler. Check the current lr_scheduler of self.args to create a corresponding scheduler. The supported schedulers are MultiStepLR, StepLR, LambdaLR, and may not be used.
+
+<br>
+
+Example:
+
+~~~
+	scheduler = config.create_scheduler(optimizer)
+~~~
+
+---
+
+## def custom_input(self lr_list, optim_list, scheduler_list, test_ratio_list)
+
+~~~
+
+def custom_input(self, lr_list=[0.1], optim_list=['sgd'], scheduler_list=['multistep'], test_ratio_list=[0.1]):
+        # various choices about learning rate, optimizer, scheduler...
+
+        # result stores accuracy, args, index(iterate each learning rate, optimizer, scheduler)
+        # ex) 59.8333, "Namespace(batch_size=32, epochs=10, lr=0.1, lr_scheduler='multistep', optim='sgd')" ...
+        result = []
+        i = 1  # index stores the best model's index
+
+        # ========== set logger ==========
+        logger = logging.getLogger('logger')
+        fomatter = logging.Formatter('[%(levelname)s| %(filename)s:%(lineno)s] >> %(message)s')
+        time = datetime.datetime.now().strftime("%m%d_%H:%M")
+        fileHandler = logging.FileHandler('./log_' + time + '.txt')
+        fileHandler.setFormatter(fomatter)
+        logger.addHandler(fileHandler)
+        logger.setLevel(logging.DEBUG)
+        # ================================
+
+        # execute possibe combinations
+        # to get highest performance combination and that is the best params
+        for rate in range(len(test_ratio_list)):
+            for a in range(len(lr_list)):
+                for b in range(len(optim_list)):
+                    for c in range(len(scheduler_list)):
+                        self.args.rate = test_ratio_list[rate]
+                        self.args.lr = lr_list[a]
+                        self.args.optim = optim_list[b]
+                        self.args.lr_scheduler = scheduler_list[c]
+
+                        print(self.args)
+
+                        # info about possible combinations
+                        logger.info("========================================")
+                        logger.info(
+                            "batch_size: {}, total epoch: {}, test data ratio: {}, initial learning rate: {}, optimizer: {}, scheduler: {} "
+                                .format(self.args.batch_size, self.args.epochs, self.args.rate, self.args.lr,
+                                        self.args.optim, self.args.lr_scheduler))
+
+                        argString = str(self.args)
+                        accuracy = testing(self, i, logger)
+                        result.append((accuracy, argString, i))
+                        i = i + 1
+
+        print('Before sorting')
+        print(result)
+        result.sort(key=lambda x: x[0], reverse=True)
+
+        print('After sorting')
+        print(result)
+        print(result[0][1])
+
+        model_pth = "./best_model_[" + str(result[0][2]) + "].pth"  # ex) best_model_[8].pth
+        print(model_pth)
+~~~
+
+<br>
+
+It is a method that prints and stores the best performing model by receiving hyperparameter lists as input. Modify the value of self.args, and perform training and validation with modified values. The method experiments and calculates all viable combinations, outputting and storing the combination of hyperparameters and model states when the lowest validation loss is.
+
+<br>
+
+The input parameters of the method are as follows.
+
+    • lr_list – Learning rate, List consisting of float type values
+
+    • optim_list – Optimizer, List consisting of string type values
+
+    • scheduler_list – Scheduler, List consisting of string type values
+
+    • test_ratio_list – Test rate, List consisting of float type values
+
+Input parameters can be freely configured regardless of the number of inputs. However, optimizers and schedulers can be selected within the range provided.
+
+<br>
+
+Example:
+
+~~~
+	lr_list = [0.1, 0.01]
+        optim_list = ['sgd', 'adam']
+        scheduler_list = ['multistep', 'none']
+        test_ratio_list = [0.1, 0.2]
+
+    tuning = TuneParams()
+    tuning.custom_input(lr_list, optim_list, scheduler_list, test_ratio_list)
+~~~
