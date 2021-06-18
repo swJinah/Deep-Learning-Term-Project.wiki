@@ -60,3 +60,26 @@ These arguments can be accessed and modified with self.args.argument_name.
 Default Choice:
 
     Namespace(batch_size=32, epochs=5, lr=0.1, lr_scheduler='none', optim='sgd', rate=0.1)
+
+---
+
+## def create_optim(self, params)
+
+~~~
+def create_optim(self, params):
+        if self.args.optim == 'sgd':
+            optimizer = optim.SGD(params, lr=self.args.lr)
+        elif self.args.optim == 'adam':
+            optimizer = optim.Adam(params, lr=self.args.lr, weight_decay=0.0)
+        return optimizer
+~~~
+
+<br>
+
+It is a method that takes the model parameters as input and returns the optimizer. Check the current optim of self.args to generate the corresponding optimizer. Supporting optimizers are SGD and Adam.
+
+<br>
+
+Example: 
+
+    optimizer = config.create_optim(model.parameters())
