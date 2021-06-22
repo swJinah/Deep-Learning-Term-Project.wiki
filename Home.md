@@ -16,6 +16,6 @@ Therefore, we create a tuner class that can adjust these effects to the learning
 It contributed to the PyTorch open source community. 
 We describe tuner class according to the format of the PyTorch documentation and the PyTorch tutorial and allow users to understand and execute our code well.
 
-The development algorithm was tested with the Gachon Kaggle match data below.
-   Kaggle URL: https://www.kaggle.com/c/gachon-deeplearning
+The development algorithm was tested with the Gachon Kaggle match data below.            
+▶ Kaggle URL: https://www.kaggle.com/c/gachon-deeplearning
 
